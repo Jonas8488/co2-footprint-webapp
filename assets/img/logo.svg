@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">CO2 Transparency Monitor Logo</title>
+  <desc id="desc">Ein stilisiertes Blatt mit CO2-Schriftzug</desc>
+  <rect width="96" height="96" rx="22" fill="#0f766e"/>
+  <path d="M25 60c5-26 28-38 48-35-1 22-15 43-44 44 7-10 17-18 31-24-16 2-29 9-35 15z" fill="#ccfbf1"/>
+  <text x="48" y="78" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">CO₂</text>
+</svg>

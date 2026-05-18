@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Öffentliches Datenportal für synthetische CO2-Emissionsdaten von Ländern und Unternehmen.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' https://cdn.jsdelivr.net; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <title>CO2 Transparency Monitor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+  <header class="site-header" id="start">
+    <div class="container">
+      <nav class="global-nav" aria-label="Globale Navigation">
+        <a class="brand" href="#start" aria-label="CO2 Transparency Monitor Startseite">
+          <img src="assets/img/logo.svg" width="48" height="48" alt="Logo des CO2 Transparency Monitor">
+          <span>CO2 Transparency Monitor</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#daten">Daten</a></li>
+          <li><a href="#hinweise">Datenhinweise</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <div class="direction-control" aria-label="Darstellung anpassen">
+          <label for="directionSelect">Schreibrichtung</label>
+          <select id="directionSelect" class="form-select form-select-sm">
+            <option value="ltr" selected>Links nach rechts</option>
+            <option value="rtl">Rechts nach links</option>
+          </select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hauptinhalt" class="container main-shell">
+    <section class="hero" aria-labelledby="seitentitel">
+      <div class="hero-copy">
+        <p class="eyebrow">Open Climate Data</p>
+        <h1 id="seitentitel">Emissionen von Ländern und Unternehmen im Vergleich</h1>
+        <p class="lead">Der Monitor bündelt CO2-Kennzahlen in einer öffentlichen Übersicht und macht Emissionsschwerpunkte schnell auffindbar.</p>
+        <div class="hero-actions" aria-label="Schnellzugriff">
+          <a class="btn btn-primary" href="#daten">Daten ansehen</a>
+          <a class="btn btn-outline-light" href="#hinweise">Datenhinweise</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Aktueller Datenstand">
+        <span class="status-pill">Datenstand 2026</span>
+        <strong id="heroTotal">–</strong>
+        <span>ausgewiesene CO2-Emissionen im Datensatz</span>
+      </div>
+    </section>
+
+    <div class="page-layout" id="pageLayout">
+      <aside class="local-menu" aria-labelledby="localMenuTitle">
+        <h2 id="localMenuTitle">Bereiche</h2>
+        <nav aria-label="Lokale Navigation">
+          <ol>
+            <li><a href="#dashboard">Kennzahlen</a></li>
+            <li><a href="#daten">Emissionsdaten</a></li>
+            <li><a href="#hinweise">Datenhinweise</a></li>
+            <li><a href="#sicherheit">Sicherheitstest</a></li>
+            <li><a href="#rechtliches">Rechtliches</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="content-area">
+        <section id="dashboard" class="section-card" aria-labelledby="dashboardTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Dashboard</p>
+            <h2 id="dashboardTitle">Aktuelle Übersicht</h2>
+          </div>
+
+          <div class="dashboard-metrics" aria-label="Kennzahlen des Datensatzes">
+            <article class="metric-card">
+              <span>Gesamtemissionen</span>
+              <strong id="totalEmissions">–</strong>
+              <small>Mio. t CO2/Jahr</small>
+            </article>
+            <article class="metric-card">
+              <span>Länder</span>
+              <strong id="countryCount">–</strong>
+              <small>im Vergleich</small>
+            </article>
+            <article class="metric-card">
+              <span>Unternehmen</span>
+              <strong id="companyCount">–</strong>
+              <small>im Datensatz</small>
+            </article>
+            <article class="metric-card">
+              <span>Größter Einzeleintrag</span>
+              <strong id="maxEmitter">–</strong>
+              <small id="maxEmitterValue">–</small>
+            </article>
+          </div>
+        </section>
+
+        <section id="daten" class="section-card" aria-labelledby="datenTitle">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Datenportal</p>
+              <h2 id="datenTitle">CO2-Emissionsdaten</h2>
+            </div>
+            <span class="data-badge">synthetischer Datensatz</span>
+          </div>
+
+          <form class="filter-panel" aria-label="Tabellenfilter" autocomplete="off">
+            <div class="filter-field">
+              <label class="form-label" for="searchInput">Suche</label>
+              <input id="searchInput" class="form-control" type="search" maxlength="80" placeholder="Land, Unternehmen oder Sektor">
+            </div>
+            <div class="filter-field">
+              <label class="form-label" for="countryFilter">Land</label>
+              <select id="countryFilter" class="form-select">
+                <option value="all">Alle Länder</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="form-label" for="companyFilter">Unternehmen</label>
+              <select id="companyFilter" class="form-select">
+                <option value="all">Alle Unternehmen</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="resetFilters" class="btn btn-outline-secondary">Zurücksetzen</button>
+            </div>
+          </form>
+
+          <p id="resultSummary" class="result-summary" role="status" aria-live="polite"></p>
+
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle" id="emissionsTable">
+              <caption>CO2-Emissionen in Millionen Tonnen pro Jahr</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-column="country" aria-sort="ascending"><button type="button" class="sort-button" data-sort="country">Land <span aria-hidden="true"></span></button></th>
+                  <th scope="col" data-column="company"><button type="button" class="sort-button" data-sort="company">Unternehmen <span aria-hidden="true"></span></button></th>
+                  <th scope="col" data-column="sector"><button type="button" class="sort-button" data-sort="sector">Sektor <span aria-hidden="true"></span></button></th>
+                  <th scope="col" data-column="emissions"><button type="button" class="sort-button" data-sort="emissions">Emissionen <span aria-hidden="true"></span></button></th>
+                  <th scope="col" data-column="year"><button type="button" class="sort-button" data-sort="year">Jahr <span aria-hidden="true"></span></button></th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="hinweise" class="section-card" aria-labelledby="hinweiseTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Transparenz</p>
+            <h2 id="hinweiseTitle">Datenhinweise</h2>
+          </div>
+
+          <div class="note-grid">
+            <article>
+              <h3>Einheit</h3>
+              <p>Alle Werte werden als Millionen Tonnen CO2 pro Jahr ausgewiesen.</p>
+            </article>
+            <article>
+              <h3>Vergleichbarkeit</h3>
+              <p>Länder, Unternehmen und Sektoren können über Suche, Filter und Sortierung direkt verglichen werden.</p>
+            </article>
+            <article>
+              <h3>Datensatz</h3>
+              <p>Die Einträge sind synthetisch und dienen der prototypischen Darstellung eines öffentlichen Emissionsmonitors.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="sicherheit" class="section-card" aria-labelledby="sicherheitTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Integritätscheck</p>
+            <h2 id="sicherheitTitle">Sichere Eingabevorschau</h2>
+          </div>
+
+          <div class="security-check">
+            <div>
+              <label class="form-label" for="securityTestInput">Sicherheitstest-Eingabe</label>
+              <input id="securityTestInput" class="form-control" maxlength="120" placeholder="Beispiel: &lt;script&gt;alert('Test')&lt;/script&gt;">
+            </div>
+            <div class="security-output" aria-live="polite">
+              <span>Vorschau als Text</span>
+              <strong id="securityOutput">–</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="rechtliches">
+    <div class="container footer-grid">
+      <div>
+        <h2>CO2 Transparency Monitor</h2>
+        <p>Öffentliches Informationsangebot einer gemeinnützigen Klimaschutzorganisation.</p>
+      </div>
+      <nav aria-label="Rechtliche Links" id="kontakt">
+        <a href="#start">Impressum</a>
+        <a href="#start">Datenschutz</a>
+        <a href="#start">Barrierefreiheit</a>
+      </nav>
+      <p class="footer-note">© 2026 CO2 Transparency Monitor. Die dargestellten CO2-Daten sind synthetisch.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
